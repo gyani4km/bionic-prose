@@ -30,19 +30,21 @@ curl -fsSL https://raw.githubusercontent.com/gyani4km/bionic-reading/main/instal
 
 Then run `/output-style` and pick **Bionic Reading**. Or clone the repo and run `./install.sh`.
 
-**Cursor** (project rule):
+> The Cursor, Windsurf and ChatGPT steps below are **untested**. Cursor may need `.mdc` frontmatter such as `alwaysApply: true`. Reports and fixes welcome.
+
+**Cursor** (project rule, untested):
 
 ```bash
 mkdir -p .cursor/rules && curl -fsSL https://raw.githubusercontent.com/gyani4km/bionic-reading/main/skills/bionic-reading/SKILL.md -o .cursor/rules/bionic-reading.mdc
 ```
 
-**Windsurf** (project rule):
+**Windsurf** (project rule, untested):
 
 ```bash
 mkdir -p .windsurf/rules && curl -fsSL https://raw.githubusercontent.com/gyani4km/bionic-reading/main/skills/bionic-reading/SKILL.md -o .windsurf/rules/bionic-reading.md
 ```
 
-**ChatGPT**: paste the master prompt below into Custom Instructions.
+**ChatGPT** (untested): paste the master prompt below into Custom Instructions.
 
 ## Use it anywhere
 
