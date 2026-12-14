@@ -48,7 +48,7 @@ mkdir -p .windsurf/rules && curl -fsSL https://raw.githubusercontent.com/gyani4k
 
 ## Use it anywhere
 
-- **Browser, no install:** open [`index.html`](index.html) locally, or use the hosted page at https://gyani4km.github.io/bionic-reading/ once GitHub Pages is on. Paste text, copy the Markdown. It runs fully offline in your browser.
+- **Browser, no install:** open [`index.html`](index.html) locally, or use the hosted page at https://gyani4km.github.io/bionic-reading/. Paste text, copy the Markdown. It runs fully offline in your browser.
 - **Any terminal with Python 3:**
 
 ```bash

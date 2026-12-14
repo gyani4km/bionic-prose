@@ -52,10 +52,30 @@ function render() {
   preview.innerHTML = esc(md).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
 }
 input.addEventListener("input", render);
+function say(t) {
+  const m = document.getElementById("msg");
+  m.textContent = t;
+  setTimeout(() => m.textContent = "", 2000);
+}
+function legacyCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+  return ok;
+}
 document.getElementById("copy").addEventListener("click", async () => {
-  await navigator.clipboard.writeText(md);
-  document.getElementById("msg").textContent = "Copied!";
-  setTimeout(() => document.getElementById("msg").textContent = "", 1500);
+  try {
+    await navigator.clipboard.writeText(md);
+    say("Copied!");
+  } catch (e) {
+    say(legacyCopy(md) ? "Copied!" : "Copy failed: select the preview and press Ctrl+C");
+  }
 });
 render();
 </script>
