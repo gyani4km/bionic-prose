@@ -7,11 +7,13 @@ Start any new agent with: **"Read HANDOFF.md, then continue with the Next Steps.
 
 Ship `bionic-reading`: a zero-dependency skill that makes an AI write all prose in **Bold + Caps Hybrid Bionic Reading** (bold UPPERCASE word prefixes, plain Markdown), plus whatever lets users run it quickly anywhere. The user wants it public on their GitHub (owner: `gyani4km`) and "viral-ready".
 
-## Current state (as of 2026-12-15)
+## Current state (as of 2026-12-15, end of local session)
 
-- Repo: `gyani4km/bionic-reading` on GitHub, **PRIVATE**, branch `main`, one commit (`777c03e`) pushed. Local clone path in the cloud session was `/home/user/bionic-reading`.
-- `HANDOFF.md` (this file) was added after that commit and is **not committed yet**.
-- The user is about to make the repo public themselves (Settings -> General -> Danger Zone -> Change visibility) and then switch their session from cloud to local so a browser is available.
+- Repo: `gyani4km/bionic-reading` on GitHub, **PUBLIC**, branch `main`. Local clone: `G:\Claude Code\New folder\bionic-reading`.
+- GitHub Pages is **live** (deploy from `main` / root): https://gyani4km.github.io/bionic-reading/ . Preview and the copy button were verified in a real browser; the clipboard held the correct Markdown.
+- The real raw-URL install was verified: `curl -fsSL https://raw.githubusercontent.com/gyani4km/bionic-reading/main/install.sh | bash` (into a temp `CLAUDE_HOME`, not the user's real `~/.claude`).
+- Done this session: committed `HANDOFF.md` and `CLAUDE.md`, labeled Cursor/Windsurf/ChatGPT steps untested, made the copy button robust (clipboard fallback plus error message), added `docs/converter.png` and a live-page link to the README, replaced the `python3 <(curl ...)` one-liner (it fails on Windows) with a two-step form.
+- Tooling: `gh` is not installed on this machine; git works. GitHub settings were changed through BrowserOS neo (already signed in as `gyani4km`).
 
 ### Repo contents
 
@@ -57,8 +59,9 @@ Toggles: `bionic on` / `bionic off` (also `normal text`). Default is ON.
 3. User supplied the `bionic-reading` SKILL.md draft (Bold + Caps Hybrid) and asked the assistant to apply it to all normal prose. **The assistant has been formatting its chat replies in this style since then** (prose only, never code or headings). Keep doing this while the user hasn't said `bionic off`.
 4. User asked to scaffold the repo (SKILL.md, README, output style, demo, install.sh); done and tested locally (install script tested against a temp dir).
 5. User asked to upload to GitHub and make it usable anywhere. Added `index.html`, `bionic.py`, `LICENSE`, replaced placeholders. Pushing was blocked until the user updated the Claude GitHub App (All repositories, repo creation); the cloud session still could only create **private** repos, so the repo was created private and pushed.
-6. User said "use browser os" twice; interpreted as "make it work in a browser" (hence `index.html`). **This is unconfirmed**; the user may have meant something else. Ask if it matters.
-7. User is moving from the cloud session to a local one so the agent can use a real browser.
+6. User said "use browser os" twice; first interpreted as "make it work in a browser" (hence `index.html`). **Resolved:** in the local session the user said "use browser os to control github", so they meant the BrowserOS browser tool.
+7. User moved from the cloud session to a local one so the agent could use a real browser.
+8. Local session: repo made public (user approved), Pages enabled, installs and page tested, docs refreshed.
 
 ## Known caveats
 
@@ -70,10 +73,10 @@ Toggles: `bionic on` / `bionic off` (also `normal text`). Default is ON.
 
 ## Next steps
 
-1. Confirm the repo is public (`gh repo view gyani4km/bionic-reading --json visibility`). If not, the user flips it.
-2. Commit and push this `HANDOFF.md` (or drop it into `CLAUDE.md` so every new session loads it).
-3. Enable GitHub Pages from `main` / root; open the page in a real browser and check: preview bolding, copy button, a dark-mode screenshot for the README.
-4. Smoke-test `install.sh` through the real curl path once public: `curl -fsSL https://raw.githubusercontent.com/gyani4km/bionic-reading/main/install.sh | bash`, then `/output-style` -> "Bionic Reading".
-5. Test the Cursor / Windsurf / ChatGPT instructions for real, or label them untested in the README.
-6. Add a screenshot or GIF of before/after to the top of the README (the "viral" hook).
-7. Optional: add a `CLAUDE.md` with the format rules so the project itself writes in the format when working in the repo.
+Done: public, `HANDOFF.md` and `CLAUDE.md` committed, Pages live and tested, curl install verified, untested steps labeled, screenshot added.
+
+Still open:
+1. Run the installer into the real `~/.claude` (writes persistent config, ask the user first), restart Claude Code, then check `/output-style` -> "Bionic Reading". Only the user can run `/output-style`.
+2. Test the Cursor / Windsurf / ChatGPT instructions for real, then drop the "untested" labels (Cursor may need `.mdc` frontmatter such as `alwaysApply: true`).
+3. Replace `docs/converter.png` with a tighter crop or a before/after GIF; the current capture is mostly empty dark space.
+4. Optional: social preview image (Settings -> General), repo description and topics, a tagged release.

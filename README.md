@@ -56,8 +56,11 @@ mkdir -p .windsurf/rules && curl -fsSL https://raw.githubusercontent.com/gyani4k
 - **Any terminal with Python 3:**
 
 ```bash
-echo "Your text here" | python3 <(curl -fsSL https://raw.githubusercontent.com/gyani4km/bionic-reading/main/bionic.py)
+curl -fsSL https://raw.githubusercontent.com/gyani4km/bionic-reading/main/bionic.py -o bionic.py
+echo "Your text here" | python3 bionic.py
 ```
+
+On Windows use `python` or `py` instead of `python3`.
 
 - **Any chat:** paste the master prompt below.
 
