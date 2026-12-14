@@ -4,6 +4,10 @@
 
 A zero-dependency skill that makes your AI format every answer in **Bold + Caps Hybrid** Bionic Reading, using plain Markdown that renders everywhere.
 
+![Browser converter, dark mode](docs/converter.png)
+
+[Try it in your browser](https://gyani4km.github.io/bionic-reading/): paste text, copy Markdown, no install.
+
 ## Before / After
 
 | Before | After |
