@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bionic Reading (Bold + Caps Hybrid)</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 2rem 1rem; background: #111; color: #ccc; font: 18px/1.7 system-ui, sans-serif; }
+  main { max-width: 60ch; margin: 0 auto; }
+  h1 { font-size: 1.4rem; color: #fff; }
+  textarea, #preview { width: 100%; box-sizing: border-box; background: #1a1a1a; color: #eee; border: 1px solid #333; border-radius: 6px; padding: .75rem; font: inherit; }
+  textarea { min-height: 9rem; resize: vertical; }
+  #preview { white-space: pre-wrap; min-height: 6rem; margin: 1rem 0 .5rem; }
+  #preview b { color: #fff; }
+  button { background: #243447; color: #fff; border: 0; border-radius: 6px; padding: .5rem 1rem; font: inherit; cursor: pointer; }
+  small { color: #888; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bionic Reading: Bold + Caps Hybrid</h1>
+  <textarea id="in" placeholder="Paste text here...">Bionic reading uses typographic fixation to guide the eye along text, reducing visual clutter and subvocalization during rapid scanning of dense technical documents.</textarea>
+  <div id="preview"></div>
+  <button id="copy">Copy Markdown</button> <small id="msg"></small>
+  <p><small>Runs entirely in your browser. Code blocks, inline code, URLs, paths, headings and all-caps acronyms are left untouched.</small></p>
+</main>
+<script>
+const cut = n => n <= 3 ? 1 : n <= 6 ? 2 : n <= 9 ? 3 : Math.floor(n / 2);
+function word(w) {
+  const idx = [...w].flatMap((c, i) => /[A-Za-z]/.test(c) ? [i] : []);
+  const n = idx.length;
+  if (n < 2 || w === w.toUpperCase()) return w;
+  const k = idx[cut(n) - 1] + 1;
+  return "**" + w.slice(0, k).toUpperCase() + "**" + w.slice(k);
+}
+const TOKEN = /`[^`]*`|https?:\/\/\S+|\[[^\]]*\]\([^)]*\)|\*\*[^*]+\*\*|[\w.~-]*\/[\w.\/~-]+|[A-Za-z]+(?:'[A-Za-z]+)*/g;
+const WORD = /^[A-Za-z]+(?:'[A-Za-z]+)*$/;
+function convert(text) {
+  let fenced = false;
+  return text.split("\n").map(line => {
+    if (line.trimStart().startsWith("```")) { fenced = !fenced; return line; }
+    if (fenced || line.trimStart().startsWith("#")) return line;
+    return line.replace(TOKEN, m => WORD.test(m) ? word(m) : m);
+  }).join("\n");
+}
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const input = document.getElementById("in"), preview = document.getElementById("preview");
+let md = "";
+function render() {
+  md = convert(input.value);
+  preview.innerHTML = esc(md).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+}
+input.addEventListener("input", render);
+document.getElementById("copy").addEventListener("click", async () => {
+  await navigator.clipboard.writeText(md);
+  document.getElementById("msg").textContent = "Copied!";
+  setTimeout(() => document.getElementById("msg").textContent = "", 1500);
+});
+render();
+</script>
+</body>
+</html>
