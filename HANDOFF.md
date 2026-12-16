@@ -6,12 +6,12 @@ Start any new agent with: **"Read HANDOFF.md, then continue with the Open items.
 
 Make the Bold + Caps Hybrid kit the most correct, best-proven and best-packaged version of this idea, modeled on the polish and reach of `ayghri/i-have-adhd` (skill + rules + before/after + pre-send check + plugin manifests + evals + tests). Owner: `gyani4km`. License: MIT (decided). Name: **bionic-prose** (decided: "Bionic Reading" is a live US trademark, reg. 5557651, so the project moved away from it).
 
-## State (2026-12-16)
+## State (2026-12-16, after Gate 4)
 
-- Public repo `gyani4km/bionic-reading` still has the OLD v1 on `main` (Pages live). All v2 work is on local branch `v2`, **not pushed, repo not renamed**. Gate 4 (user approval before anything public changes) is pending.
-- Local clone: the folder you cloned into. Plan and gates: `projects/01-bionic-reading-v2/PLAN.md` in the workspace. Scratch/sample copy: `...\sample\`.
-- `~/.claude` has the OLD v1 skill and "Bionic Reading" output style installed (user approved earlier). The new v2 install into `~/.claude` has not been done.
-- `python tests/run_all.py` prints ALL PASSED (Python engine 22/22, web page engine 22/22, hook 7/7, docs 8/8, eval scorer self-test).
+- Repo renamed to `gyani4km/bionic-prose` (old URL redirects). v2 is merged to `main` and pushed (commit `e0f6dbb`). Pages live at https://gyani4km.github.io/bionic-prose/ (old `/bionic-reading/` Pages URL now 404s).
+- Verified after push: raw `install.sh` and `bionic.py` return 200; `curl | bash` into a temp `CLAUDE_HOME` installs files identical to the repo; Pages title is the new one.
+- Not done: `~/.claude` still has the OLD v1 files installed; no release tag; plugin install from the marketplace is untested.
+- `python tests/run_all.py` prints ALL PASSED.
 
 ## What v2 contains
 
@@ -34,7 +34,7 @@ Windows crash on emoji; HTML tags/entities formatted; web page differed from CLI
 
 ## Open items
 
-1. **Gate 4:** show the user the v2 diff, get approval, then: rename the GitHub repo to `bionic-prose` (GitHub redirects the old URL), push `v2` and merge to `main`, check Pages at `https://gyani4km.github.io/bionic-prose/`. Use BrowserOS neo (signed in as `gyani4km`; `gh` is not installed).
+1. (Done 2026-12-16) Gate 4: rename, push, Pages check.
 2. **Real eval run** needs the user to run `claude auth login` first (the CLI session expired: "OAuth session expired"). Start small: `python evals/run.py --limit 3 --setups none,style --yes`, show the number, then more. Fill the `[ ]` placeholders in `docs/launch.md` and consider a results table in the README.
 3. **Live hook behavior is unproven.** A Stop hook probably fires after the reply is shown, so the user sees the wrong reply, then the corrected one. Prove it with a real `claude -p` run (`--output-format stream-json --verbose`) in a temp project whose `.claude/settings.json` registers the hook; do not touch the user's real settings.
 4. Test the plugin install end to end (`/plugin install bionic-prose --marketplace gyani4km/bionic-prose`) after the repo is renamed; then drop the "not yet tested" note in the README.
