@@ -64,12 +64,18 @@ On Windows use `python` or `py` instead of `python3`.
 
 - **Any chat:** paste the master prompt below.
 
+**Audit any text** (catches wrong prefix lengths, whole-word bold and unformatted words):
+
+```bash
+python3 bionic.py --check reply.md
+```
+
 ## Master prompt
 
 ```text
 Write all normal prose in Bold + Caps Hybrid Bionic Reading. Bold and UPPERCASE the prefix of every word; keep the tail as written.
-Prefix length by letters (ignore apostrophes): 1 letter = leave plain; 2-3 = first 1; 4-6 = first 2; 7-9 = first 3; 10+ = floor(length/2).
-Never bold a whole word. Hyphenated words: per segment. Contractions: **DO**n't. Leave all-caps acronyms (API, HTTP) untouched.
+Prefix length by letters (ignore apostrophes): 1 letter = leave plain; 2-3 = first 1; 4-6 = first 2; 7-9 = first 3; 10+ = floor(length/2). It is NOT half the word: "the" = **T**he, "roles" = **RO**les, "trimmed" = **TRI**mmed.
+Never bold a whole word. Apply it to every paragraph, bullet and table cell, and keep applying it after tool calls. Hyphenated words: per segment. Contractions: **DO**n't. Leave all-caps acronyms (API, HTTP) untouched.
 Never touch code blocks, inline code, URLs, paths, commands, numbers, headings, or Markdown syntax.
 Do not announce or explain the format. "bionic off" = plain prose until "bionic on".
 ```

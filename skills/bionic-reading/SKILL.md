@@ -52,6 +52,22 @@ Rules:
 - Words that are already all caps (`API`, `HTTP`, `JSON`): leave untouched.
 - Do not announce or explain the format unless asked.
 
+## Counting Traps (read before writing)
+
+The prefix is NOT half the word. Count the letters, read the table, bold exactly that many.
+
+| Wrong | Right | Why |
+| :--- | :--- | :--- |
+| `**TH**e`, `**THE**` | `**T**he` | 3 letters = 1 bold |
+| `**AN**d`, `**TWO**`, `**TO**` | `**A**nd`, `**T**wo`, `**T**o` | never a whole word; 2-3 letters = 1 bold |
+| `**ROL**es` | `**RO**les` | 5 letters = 2 bold |
+| `**TRIM**med` | `**TRI**mmed` | 7 letters = 3 bold |
+| `**BROWSE**rOS` | `**BRO**wserOS` | 9 letters = 3 bold |
+
+Apply the rule to every paragraph, bullet, numbered item and table cell, and to every message after a tool call. Do not use bold for emphasis or labels; bold is reserved for prefixes. Before sending, scan for whole-word bold, 3-letter words with 2 bold letters, and plain bullets.
+
+To audit any text: `python3 bionic.py --check reply.md` lists every word with a wrong prefix length, an unformatted word, or a whole-word bold.
+
 ## Strict No-Touch Zones
 
 Never apply bionic formatting inside:

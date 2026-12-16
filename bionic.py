@@ -31,6 +31,44 @@ def convert(text):
             out.append(TOKEN.sub(lambda m: word(m.group()) if re.fullmatch(r"[A-Za-z]+(?:'[A-Za-z]+)*", m.group()) else m.group(), line))
     return "\n".join(out)
 
+CHECK = re.compile(
+    r"`[^`]*`|https?://\S+|\[[^\]]*\]\([^)]*\)|[\w.~-]*/[\w./~-]+"
+    r"|\*\*(?P<b>[A-Za-z]+)\*\*(?P<t>[A-Za-z]*(?:'[A-Za-z]+)*)"
+    r"|\*\*[^*]+\*\*|(?P<p>[A-Za-z]+(?:'[A-Za-z]+)*)")
+
+def check(text):
+    """Audit already-formatted text. Returns a list of (line_no, problem) tuples."""
+    problems, fenced = [], False
+    for no, line in enumerate(text.split("\n"), 1):
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+            continue
+        if fenced or line.lstrip().startswith("#"):
+            continue
+        for m in CHECK.finditer(line):
+            if m.group("b") is not None:
+                b, t = m.group("b"), m.group("t")
+                n = len(b) + len(re.sub(r"[^A-Za-z]", "", t))
+                if not t:                      # whole word bold: emphasis or an error
+                    problems.append((no, f"whole word bold: **{b}** (fine only if it is deliberate emphasis)"))
+                elif not b.isupper():
+                    problems.append((no, f"prefix not uppercase: **{b}**{t}"))
+                elif len(b) != cut(n):
+                    problems.append((no, f"wrong prefix length: **{b}**{t} has {n} letters, expected {cut(n)} bold, got {len(b)}"))
+            elif m.group("p") is not None:
+                w = m.group("p")
+                letters = len(re.sub(r"[^A-Za-z]", "", w))
+                if letters >= 2 and not w.isupper():
+                    problems.append((no, f"not formatted: {w}"))
+    return problems
+
 if __name__ == "__main__":
-    src = open(sys.argv[1]).read() if len(sys.argv) > 1 else sys.stdin.read()
+    args = [a for a in sys.argv[1:] if a != "--check"]
+    src = open(args[0]).read() if args else sys.stdin.read()
+    if "--check" in sys.argv:
+        found = check(src)
+        for no, msg in found:
+            print(f"line {no}: {msg}")
+        print(f"{len(found)} problem(s)")
+        sys.exit(1 if found else 0)
     sys.stdout.write(convert(src))
