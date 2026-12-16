@@ -1,0 +1,16 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
+  "name": "bionic-prose",
+  "description": "Bold + Caps Hybrid replies for Claude Code: scannable prose in plain Markdown.",
+  "owner": {
+    "name": "gyani4km"
+  },
+  "plugins": [
+    {
+      "name": "bionic-prose",
+      "description": "Every chat reply in Bold + Caps Hybrid, with a strict letter-count rule and a built-in auditor.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

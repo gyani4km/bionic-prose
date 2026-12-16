@@ -1,0 +1,13 @@
+{
+  "name": "bionic-prose",
+  "version": "2.0.0",
+  "description": "Write every chat reply in Bold + Caps Hybrid: bold UPPERCASE word prefixes in plain Markdown, with a strict letter-count rule, light mode and a built-in auditor.",
+  "author": {
+    "name": "gyani4km",
+    "url": "https://github.com/gyani4km"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/gyani4km/bionic-prose",
+  "repository": "https://github.com/gyani4km/bionic-prose",
+  "keywords": ["output-style", "formatting", "readability", "markdown"]
+}

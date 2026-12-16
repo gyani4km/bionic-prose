@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="bionic-prose">
+  <rect width="512" height="512" rx="105" fill="#111827"/>
+  <text x="256" y="300" font-family="Arial, Helvetica, sans-serif" font-size="130" text-anchor="middle">
+    <tspan font-weight="700" fill="#ffffff">PR</tspan><tspan font-weight="400" fill="#94a3b8">ose</tspan>
+  </text>
+  <rect x="128" y="325" width="116" height="11" rx="5.5" fill="#3b82f6"/>
+</svg>

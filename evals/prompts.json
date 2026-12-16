@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "note": "Prompts include the failure modes seen in practice: long replies, bullets, tables, code mixed with prose, reports.",
+  "prompts": [
+    {
+      "id": "explain-01",
+      "category": "explain",
+      "prompt": "Explain how a hash table handles collisions, in about 150 words."
+    },
+    {
+      "id": "explain-02",
+      "category": "explain",
+      "prompt": "Why does my laptop fan get loud when I open many browser tabs? Keep it short."
+    },
+    {
+      "id": "explain-03",
+      "category": "explain",
+      "prompt": "Explain the difference between a process and a thread to a new developer."
+    },
+    {
+      "id": "explain-04",
+      "category": "explain",
+      "prompt": "What is the difference between TCP and UDP? Two short paragraphs."
+    },
+    {
+      "id": "explain-05",
+      "category": "explain",
+      "prompt": "Explain what a pull request is and why teams use them."
+    },
+    {
+      "id": "list-01",
+      "category": "list",
+      "prompt": "Give me 7 tips for writing clear commit messages, as a bulleted list with one sentence each."
+    },
+    {
+      "id": "list-02",
+      "category": "list",
+      "prompt": "List the pros and cons of working from home. Use two bulleted lists."
+    },
+    {
+      "id": "list-03",
+      "category": "list",
+      "prompt": "Give me a packing checklist for a three day hiking trip."
+    },
+    {
+      "id": "list-04",
+      "category": "list",
+      "prompt": "What should I check before I deploy a web app to production? Numbered list."
+    },
+    {
+      "id": "list-05",
+      "category": "list",
+      "prompt": "Suggest 6 names for a note taking app and say why each works."
+    },
+    {
+      "id": "steps-01",
+      "category": "steps",
+      "prompt": "Walk me through setting up a Python virtual environment and installing a package, step by step."
+    },
+    {
+      "id": "steps-02",
+      "category": "steps",
+      "prompt": "How do I undo my last git commit but keep my changes? Give the commands and explain each."
+    },
+    {
+      "id": "steps-03",
+      "category": "steps",
+      "prompt": "Show me how to center a div with CSS, with a short code example and an explanation."
+    },
+    {
+      "id": "table-01",
+      "category": "table",
+      "prompt": "Compare three popular databases (PostgreSQL, MySQL, SQLite) in a table with a short note after it."
+    },
+    {
+      "id": "table-02",
+      "category": "table",
+      "prompt": "Make a table of five common HTTP status codes with what each means, then one sentence of advice."
+    },
+    {
+      "id": "table-03",
+      "category": "table",
+      "prompt": "Compare renting and buying a home in a table, then summarize in two sentences."
+    },
+    {
+      "id": "mixed-01",
+      "category": "mixed",
+      "prompt": "Write a short Python function that reverses a string, then explain how it works in two sentences."
+    },
+    {
+      "id": "mixed-02",
+      "category": "mixed",
+      "prompt": "What does the bash command `ls -la` do? Explain each flag."
+    },
+    {
+      "id": "mixed-03",
+      "category": "mixed",
+      "prompt": "Fix this JavaScript and explain the bug: const total = items.map(i => i.price).reduce((a, b) => a + b)"
+    },
+    {
+      "id": "report-01",
+      "category": "report",
+      "prompt": "I have 8 job listings with salaries 4 to 16 LPA. Write a short report that ranks them by pay and flags the risks. Invent plausible example listings."
+    },
+    {
+      "id": "report-02",
+      "category": "report",
+      "prompt": "Write a weekly status report for a small team: three wins, two blockers and next steps. Invent plausible details."
+    },
+    {
+      "id": "report-03",
+      "category": "report",
+      "prompt": "Summarize the pros and cons of switching from a monolith to microservices for a team of five. Use headings, bullets and a short conclusion."
+    },
+    {
+      "id": "long-01",
+      "category": "long",
+      "prompt": "Write a 400 word explainer on how the internet works, for a curious teenager."
+    },
+    {
+      "id": "long-02",
+      "category": "long",
+      "prompt": "Write a 400 word guide to learning a new language in six months."
+    },
+    {
+      "id": "long-03",
+      "category": "long",
+      "prompt": "Write about 350 words on why sleep matters for learning, with three short paragraphs and a bulleted list of habits."
+    },
+    {
+      "id": "short-01",
+      "category": "short",
+      "prompt": "In one sentence, what is recursion?"
+    },
+    {
+      "id": "short-02",
+      "category": "short",
+      "prompt": "Is it better to use tabs or spaces? Answer briefly."
+    },
+    {
+      "id": "short-03",
+      "category": "short",
+      "prompt": "What time zone is Hyderabad in?"
+    },
+    {
+      "id": "advice-01",
+      "category": "advice",
+      "prompt": "I keep procrastinating on a big project. Give me a practical plan for this week."
+    },
+    {
+      "id": "advice-02",
+      "category": "advice",
+      "prompt": "How should I prepare for my first job interview as a fresher? Be concrete."
+    }
+  ]
+}

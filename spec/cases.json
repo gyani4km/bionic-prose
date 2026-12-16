@@ -1,0 +1,116 @@
+[
+  {
+    "name": "basic",
+    "input": "The quick brown fox jumps over a lazy dog.",
+    "expected": "**T**he **QU**ick **BR**own **F**ox **JU**mps **OV**er a **LA**zy **D**og."
+  },
+  {
+    "name": "contractions_and_hyphens",
+    "input": "Don't over-think speed-reading.",
+    "expected": "**DO**n't **OV**er-**TH**ink **SP**eed-**REA**ding."
+  },
+  {
+    "name": "inline_code_and_url",
+    "input": "Run `npm test` at https://example.com/a now.",
+    "expected": "**R**un `npm test` **A**t https://example.com/a **N**ow."
+  },
+  {
+    "name": "fenced_code",
+    "input": "```js\nconst x = 1;\n```\nDone today.",
+    "expected": "```js\nconst x = 1;\n```\n**DO**ne **TO**day."
+  },
+  {
+    "name": "heading_untouched",
+    "input": "# Hello world\nHello world",
+    "expected": "# Hello world\n**HE**llo **WO**rld"
+  },
+  {
+    "name": "table_header_untouched",
+    "input": "| Name | Role |\n| :--- | :--- |\n| Ada | writes code |",
+    "expected": "| Name | Role |\n| :--- | :--- |\n| **A**da | **WR**ites **CO**de |"
+  },
+  {
+    "name": "files_and_flags_untouched",
+    "input": "Run bionic.py with --check in .claude today.",
+    "expected": "**R**un bionic.py **WI**th --check **I**n .claude **TO**day."
+  },
+  {
+    "name": "acronym_and_camel_case",
+    "input": "The API uses GitHub and BrowserOS.",
+    "expected": "**T**he API **US**es **GI**tHub **A**nd **BRO**wserOS."
+  },
+  {
+    "name": "one_letter_words_plain",
+    "input": "I saw a cat and I ran.",
+    "expected": "I **S**aw a **C**at **A**nd I **R**an."
+  },
+  {
+    "name": "numbers_and_dates_untouched",
+    "input": "Pay is 10-14 LPA from 2026-12-16, about 5.5 hours.",
+    "expected": "**P**ay **I**s 10-14 LPA **FR**om 2026-12-16, **AB**out 5.5 **HO**urs."
+  },
+  {
+    "name": "curly_apostrophe",
+    "input": "It’s done, isn’t it.",
+    "expected": "**I**t’s **DO**ne, **IS**n’t **I**t."
+  },
+  {
+    "name": "existing_bold_left_alone",
+    "input": "This is **bold** text.",
+    "expected": "**TH**is **I**s **bold** **TE**xt.",
+    "check_clean": false
+  },
+  {
+    "name": "html_tags_untouched",
+    "input": "<p align=\"center\">Hello world</p>",
+    "expected": "<p align=\"center\">**HE**llo **WO**rld</p>"
+  },
+  {
+    "name": "html_entities_untouched",
+    "input": "Fish &amp; chips",
+    "expected": "**FI**sh &amp; **CH**ips"
+  },
+  {
+    "name": "emoji_and_non_ascii_untouched",
+    "input": "Done ✅ today",
+    "expected": "**DO**ne ✅ **TO**day"
+  },
+  {
+    "name": "crlf_preserved",
+    "input": "Hello\r\nworld",
+    "expected": "**HE**llo\r\n**WO**rld"
+  },
+  {
+    "name": "less_than_in_prose",
+    "input": "If a < b and c > d then go.",
+    "expected": "**I**f a < b **A**nd c > d **TH**en **G**o."
+  },
+  {
+    "name": "already_formatted_is_idempotent",
+    "input": "**TH**e **LI**st **I**s **DO**ne.",
+    "expected": "**TH**e **LI**st **I**s **DO**ne.",
+    "check_clean": false
+  },
+  {
+    "name": "bold_spanning_lines",
+    "input": "Open **Customize → Skills**, select **+ → Create skill → Upload a\nskill**, and choose the file.",
+    "expected": "**OP**en **Customize → Skills**, **SE**lect **+ → Create skill → Upload a\nskill**, **A**nd **CH**oose **T**he **FI**le."
+  },
+  {
+    "name": "contraction_with_one_letter_prefix",
+    "input": "I've done it, I'll go.",
+    "expected": "**I**'ve **DO**ne **I**t, **I**'ll **G**o."
+  },
+  {
+    "name": "light_mode_skips_function_words",
+    "mode": "light",
+    "input": "The quick brown fox jumps over the lazy dog.",
+    "expected": "The **QU**ick **BR**own **F**ox **JU**mps **OV**er the **LA**zy **D**og."
+  },
+  {
+    "name": "light_mode_pronouns_and_modals",
+    "mode": "light",
+    "input": "I think that you will win.",
+    "expected": "I **TH**ink that you will **W**in."
+  }
+]

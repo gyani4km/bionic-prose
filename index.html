@@ -1,82 +1,181 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bionic Reading (Bold + Caps Hybrid)</title>
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Convert any text to Bold + Caps Hybrid prose. Runs entirely in your browser.">
+<title>bionic-prose: Bold + Caps Hybrid converter</title>
 <style>
-  :root { color-scheme: dark; }
-  body { margin: 0; padding: 2rem 1rem; background: #111; color: #ccc; font: 18px/1.7 system-ui, sans-serif; }
-  main { max-width: 60ch; margin: 0 auto; }
-  h1 { font-size: 1.4rem; color: #fff; }
-  textarea, #preview { width: 100%; box-sizing: border-box; background: #1a1a1a; color: #eee; border: 1px solid #333; border-radius: 6px; padding: .75rem; font: inherit; }
-  textarea { min-height: 9rem; resize: vertical; }
-  #preview { white-space: pre-wrap; min-height: 6rem; margin: 1rem 0 .5rem; }
-  #preview b { color: #fff; }
-  button { background: #243447; color: #fff; border: 0; border-radius: 6px; padding: .5rem 1rem; font: inherit; cursor: pointer; }
-  small { color: #888; }
+  :root { --bg:#111; --panel:#1a1a1a; --line:#333; --text:#d6d6d6; --strong:#fff; --muted:#8a8a8a; --accent:#3b82f6; --btn:#243447; }
+  :root[data-theme="light"] { --bg:#fafafa; --panel:#fff; --line:#d8d8d8; --text:#2b2b2b; --strong:#000; --muted:#666; --accent:#1d4ed8; --btn:#e4ecf7; }
+  @media (prefers-color-scheme: light) { :root[data-theme="auto"] { --bg:#fafafa; --panel:#fff; --line:#d8d8d8; --text:#2b2b2b; --strong:#000; --muted:#666; --accent:#1d4ed8; --btn:#e4ecf7; } }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:2rem 1rem 3rem; background:var(--bg); color:var(--text); font:18px/1.7 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 64ch; margin: 0 auto; }
+  header { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+  h1 { font-size:1.4rem; margin:0; color:var(--strong); }
+  h1 span { color:var(--muted); font-weight:400; font-size:1rem; }
+  label.field { display:block; font-size:.8rem; color:var(--muted); margin:1.1rem 0 .25rem; text-transform:uppercase; letter-spacing:.06em; }
+  textarea, #preview { width:100%; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:.8rem; font:inherit; }
+  textarea { min-height:9rem; resize:vertical; }
+  textarea.drag { border-color:var(--accent); }
+  #preview { white-space:pre-wrap; min-height:6rem; word-wrap:break-word; }
+  #preview b { color:var(--strong); }
+  .bar { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin:.8rem 0 .3rem; }
+  button, .seg label { background:var(--btn); color:var(--strong); border:1px solid transparent; border-radius:8px; padding:.45rem .9rem; font:inherit; font-size:.9rem; cursor:pointer; }
+  button:hover, .seg label:hover { border-color:var(--accent); }
+  button:focus-visible, textarea:focus-visible, input:focus-visible + span { outline:2px solid var(--accent); outline-offset:2px; }
+  .seg { display:inline-flex; gap:.25rem; }
+  .seg input { position:absolute; opacity:0; pointer-events:none; }
+  .seg input:checked + span { color:var(--accent); font-weight:700; }
+  .seg label { display:inline-block; }
+  small, .muted { color:var(--muted); font-size:.82rem; }
+  #msg { color:var(--accent); font-size:.9rem; min-width:7ch; }
+  footer { margin-top:2rem; }
+  a { color:var(--accent); }
 </style>
 </head>
 <body>
 <main>
-  <h1>Bionic Reading: Bold + Caps Hybrid</h1>
-  <textarea id="in" placeholder="Paste text here...">Bionic reading uses typographic fixation to guide the eye along text, reducing visual clutter and subvocalization during rapid scanning of dense technical documents.</textarea>
-  <div id="preview"></div>
-  <button id="copy">Copy Markdown</button> <small id="msg"></small>
-  <p><small>Runs entirely in your browser. Code blocks, inline code, URLs, paths, headings and all-caps acronyms are left untouched.</small></p>
+  <header>
+    <h1>bionic-prose <span>Bold + Caps Hybrid</span></h1>
+    <button id="theme" type="button" aria-label="Switch colour theme">Theme: auto</button>
+  </header>
+
+  <label class="field" for="in">Your text (or drop a .md / .txt file here)</label>
+  <textarea id="in" placeholder="Paste text here...">Bionic prose uses typographic fixation to guide the eye along text, reducing visual clutter and subvocalization during rapid scanning of dense technical documents.</textarea>
+
+  <div class="bar">
+    <span class="seg" role="radiogroup" aria-label="Mode">
+      <label><input type="radio" name="mode" id="full" checked><span>Full</span></label>
+      <label><input type="radio" name="mode" id="light"><span>Light</span></label>
+    </span>
+    <small id="count" class="muted"></small>
+  </div>
+
+  <label class="field">Result</label>
+  <div id="preview" aria-live="polite"></div>
+  <div class="bar">
+    <button id="copy" type="button">Copy Markdown</button>
+    <button id="save" type="button">Download .md</button>
+    <button id="clear" type="button">Clear</button>
+    <span id="msg" role="status"></span>
+  </div>
+
+  <footer>
+    <p><small>Runs entirely in your browser. Nothing is uploaded or stored. Code blocks, inline code, URLs, paths, file names, flags, headings, table headers, HTML and all-caps acronyms are left untouched. Light mode leaves function words (the, and, of...) plain.</small></p>
+    <p><small><a href="https://github.com/gyani4km/bionic-prose">Source and docs on GitHub</a> &middot; MIT licensed &middot; not affiliated with Bionic Reading AG.</small></p>
+  </footer>
 </main>
 <script>
+const LIGHT_SKIP = new Set("a an the and or but nor so yet of to in on at by for with from as is are was were be been am it its this that these those i you he she we they me him her us them my your his our their do does did has have had not no can will would".split(" "));
 const cut = n => n <= 3 ? 1 : n <= 6 ? 2 : n <= 9 ? 3 : Math.floor(n / 2);
-function word(w) {
+function word(w, light) {
+  if (light && LIGHT_SKIP.has(w.toLowerCase())) return w;
   const idx = [...w].flatMap((c, i) => /[A-Za-z]/.test(c) ? [i] : []);
   const n = idx.length;
   if (n < 2 || w === w.toUpperCase()) return w;
   const k = idx[cut(n) - 1] + 1;
   return "**" + w.slice(0, k).toUpperCase() + "**" + w.slice(k);
 }
-const TOKEN = /`[^`]*`|https?:\/\/\S+|\[[^\]]*\]\([^)]*\)|\*\*[^*]+\*\*|[\w.~-]*\/[\w.\/~-]+|[A-Za-z]+(?:'[A-Za-z]+)*/g;
-const WORD = /^[A-Za-z]+(?:'[A-Za-z]+)*$/;
-function convert(text) {
-  let fenced = false;
-  return text.split("\n").map(line => {
+const WORD_SRC = "[A-Za-z]+(?:['\\u2019][A-Za-z]+)*";
+const EXTS = "py|md|js|ts|tsx|jsx|json|html|css|sh|txt|yml|yaml|png|jpg|gif|csv|toml|mdc|ps1|exe|cfg|ini|log|lock|xml|svg|pdf";
+const PROTECT = [
+  "`[^`]*`",                                    // inline code
+  "https?:\\/\\/\\S+",                          // URLs
+  "\\[[^\\]]*\\]\\([^)]*\\)",                   // markdown links
+  "<!--[\\s\\S]*?-->|<\\/?[A-Za-z][^<>\\n]*>",   // HTML comments and tags
+  "&#?\\w+;",                                   // HTML entities
+  "[\\w.~-]*\\/[\\w.\\/~-]+",                   // paths
+  "(?<![\\w.])\\.?[\\w-]+\\.(?:" + EXTS + ")\\b", // file names
+  "(?<![\\w.])\\.[A-Za-z][\\w-]*",              // dot names: .claude
+  "(?<!\\w)--?[A-Za-z][\\w-]*"                  // CLI flags: --check
+].join("|");
+const DONE = "\\*\\*[A-Za-z]+\\*\\*(?:[A-Za-z]|['\\u2019](?=[A-Za-z]))+";   // already formatted word: **BI**onic
+const PAIR = "\\*\\*[^*]+\\*\\*";                  // existing bold span
+const OPEN = "\\*\\*[^*]*$";                       // bold that continues on the next line
+const TOKEN = new RegExp(PROTECT + "|" + DONE + "|" + PAIR + "|(" + OPEN + ")|(" + WORD_SRC + ")", "g");
+const SEPARATOR = /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/;
+const isTableHeader = (lines, i) =>
+  lines[i].trimStart().startsWith("|") && i + 1 < lines.length &&
+  lines[i + 1].trimStart().startsWith("|") && SEPARATOR.test(lines[i + 1]);
+function convert(text, light) {
+  let fenced = false, inBold = false;
+  const lines = text.split("\n");
+  return lines.map((line, i) => {
     if (line.trimStart().startsWith("```")) { fenced = !fenced; return line; }
-    if (fenced || line.trimStart().startsWith("#")) return line;
-    return line.replace(TOKEN, m => WORD.test(m) ? word(m) : m);
+    if (fenced || line.trimStart().startsWith("#") || isTableHeader(lines, i)) return line;
+    let prefix = "";
+    if (inBold) {
+      const j = line.indexOf("**");
+      if (j < 0) return line;
+      prefix = line.slice(0, j + 2); line = line.slice(j + 2); inBold = false;
+    }
+    return prefix + line.replace(TOKEN, (m, open, w) => {
+      if (open !== undefined) { inBold = true; return m; }
+      return w ? word(w, light) : m;
+    });
   }).join("\n");
 }
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const input = document.getElementById("in"), preview = document.getElementById("preview");
+const $ = id => document.getElementById(id);
+const input = $("in"), preview = $("preview"), msg = $("msg");
 let md = "";
+
 function render() {
-  md = convert(input.value);
+  md = convert(input.value, $("light").checked);
   preview.innerHTML = esc(md).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  const n = (input.value.match(/\S+/g) || []).length;
+  $("count").textContent = n + (n === 1 ? " word" : " words");
 }
-input.addEventListener("input", render);
-function say(t) {
-  const m = document.getElementById("msg");
-  m.textContent = t;
-  setTimeout(() => m.textContent = "", 2000);
-}
+function say(t) { msg.textContent = t; setTimeout(() => { if (msg.textContent === t) msg.textContent = ""; }, 2200); }
 function legacyCopy(text) {
   const ta = document.createElement("textarea");
-  ta.value = text;
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
-  document.body.appendChild(ta);
-  ta.select();
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
   let ok = false;
   try { ok = document.execCommand("copy"); } catch (e) {}
   document.body.removeChild(ta);
   return ok;
 }
-document.getElementById("copy").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(md);
-    say("Copied!");
-  } catch (e) {
-    say(legacyCopy(md) ? "Copied!" : "Copy failed: select the preview and press Ctrl+C");
-  }
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); say("Copied!"); }
+  catch (e) { say(legacyCopy(text) ? "Copied!" : "Copy failed: select the result and press Ctrl+C"); }
+}
+function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+input.addEventListener("input", render);
+$("full").addEventListener("change", () => { store("bp-light", "0"); render(); });
+$("light").addEventListener("change", () => { store("bp-light", "1"); render(); });
+$("copy").addEventListener("click", () => copyText(md));
+$("clear").addEventListener("click", () => { input.value = ""; render(); input.focus(); });
+$("save").addEventListener("click", () => {
+  const url = URL.createObjectURL(new Blob([md], { type: "text/markdown" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = "bionic-prose.md"; a.click();
+  URL.revokeObjectURL(url); say("Saved.");
 });
+
+// Drop a text file onto the box (max 1 MB, read locally, never uploaded).
+["dragenter", "dragover"].forEach(ev => input.addEventListener(ev, e => { e.preventDefault(); input.classList.add("drag"); }));
+["dragleave", "drop"].forEach(ev => input.addEventListener(ev, e => { e.preventDefault(); input.classList.remove("drag"); }));
+input.addEventListener("drop", e => {
+  const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if (!f) return;
+  if (f.size > 1048576) { say("File too large (max 1 MB)."); return; }
+  const r = new FileReader();
+  r.onload = () => { input.value = String(r.result); render(); say("Loaded " + f.name); };
+  r.readAsText(f);
+});
+
+// Theme: auto -> light -> dark.
+const themes = ["auto", "light", "dark"];
+function setTheme(t) { document.documentElement.dataset.theme = t; $("theme").textContent = "Theme: " + t; store("bp-theme", t); }
+$("theme").addEventListener("click", () => setTheme(themes[(themes.indexOf(document.documentElement.dataset.theme) + 1) % 3]));
+setTheme(themes.includes(load("bp-theme")) ? load("bp-theme") : "auto");
+if (load("bp-light") === "1") $("light").checked = true;
 render();
 </script>
 </body>

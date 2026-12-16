@@ -1,26 +1,23 @@
-# CLAUDE.md: bionic-reading
+# CLAUDE.md: bionic-prose
 
-Read `HANDOFF.md` first for project state, the authoritative format spec and open next steps.
+Read `HANDOFF.md` for project state and `AGENTS.md` for the repo map. Run `python tests/run_all.py` before any commit; it must print ALL PASSED.
 
-## What this repo is
+## Rules for work in this repo
 
-A zero-dependency skill, output style, CLI (`bionic.py`) and offline web page (`index.html`) for **Bold + Caps Hybrid Bionic Reading**: bold UPPERCASE word prefixes in plain Markdown.
+- Chat replies may use the Bold + Caps Hybrid format. Files, commit messages and PR descriptions stay plain.
+- Never hand-write formatted examples. Generate them with `bionic.py` and keep `tests/test_docs.py` green. Hand counting has failed before (`**PRO**se` instead of `**PR**ose`).
+- Algorithm changes go into BOTH `bionic.py` and `index.html`, plus a case in `spec/cases.json`.
+- Never edit the user's `~/.claude/settings.json`. The Stop hook is opt-in and only the user adds it.
+- Do not push, rename the repo or change visibility without the user's explicit approval.
 
-## Format rules (apply to prose written in this repo)
+## Format
 
-| Letters | Prefix |
+| Letters | Bold + caps prefix |
 | :--- | :--- |
 | 1 | none |
 | 2-3 | 1 |
 | 4-6 | 2 |
 | 7-9 | 3 |
-| 10+ | floor(length / 2) |
+| 10+ | floor(len / 2) |
 
-- Never bold a whole word; keep at least 1 tail letter. Tail keeps original casing.
-- Hyphenated words per segment; contractions ignore the apostrophe; all-caps acronyms untouched.
-- Never touch code, inline code, URLs, paths, commands, numbers, headings or Markdown syntax.
-- `bionic off` / `bionic on` toggle it. Default is on for chat prose only, never for files in this repo unless the user asks.
-
-## Keep in sync
-
-`bionic.py` and `index.html` implement the same algorithm. Any change to one must be mirrored in the other and checked with the same test sample.
+Never bold a whole word. Never touch code, URLs, paths, file names, flags, numbers, headings, table header rows, HTML or Markdown syntax. Toggles: `bionic on`, `bionic off`, `bionic light`, `bionic full`.

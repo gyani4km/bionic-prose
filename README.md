@@ -1,89 +1,67 @@
-# bionic-reading
+<p align="center">
+  <img src="docs/logo.svg" alt="bionic-prose" width="120" />
+</p>
 
-**Your AI writes walls of text. Make it bionic.**
+<h1 align="center">bionic-prose</h1>
 
-A zero-dependency skill that makes your AI format every answer in **Bold + Caps Hybrid** Bionic Reading, using plain Markdown that renders everywhere.
+<p align="center"><strong>Your AI writes walls of text. Make every reply scannable.</strong></p>
 
-![Browser converter, dark mode](docs/converter.png)
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-brightgreen">
+  <a href="https://gyani4km.github.io/bionic-prose/"><img alt="Try it in your browser" src="https://img.shields.io/badge/try-in%20browser-3b82f6"></a>
+</p>
 
-[Try it in your browser](https://gyani4km.github.io/bionic-reading/): paste text, copy Markdown, no install.
+A zero-dependency kit that makes an AI write chat replies in **Bold + Caps Hybrid**: the first letters of every word are bold UPPERCASE, in plain Markdown that renders everywhere. It ships with a skill, an output style, a CLI, an offline web page, an auditor that catches formatting mistakes, and an opt-in hook that fixes them.
 
-## Before / After
-
-| Before | After |
-| :--- | :--- |
-| Bionic reading uses typographic fixation to guide the eye along text, reducing visual clutter during rapid scanning of dense technical documents. | **BI**onic **REA**ding **US**es **TYPOG**raphic **FIX**ation **T**o **GU**ide **T**he **E**ye **AL**ong **TE**xt, **RED**ucing **VI**sual **CLU**tter **DU**ring **RA**pid **SCA**nning **O**f **DE**nse **TEC**hnical **DOC**uments. |
-
-## Why Bold + Caps Hybrid?
-
-| Method | Where it breaks |
-| :--- | :--- |
-| Pure `**bold**` | Binary weight jump; blooms in dark mode |
-| ANSI truecolor | Stripped or escaped in tool cards and non-TTY UIs |
-| Unicode math bold | Mismatched glyphs, broken copy/paste and screen readers |
-| Browser portal | Extra app, extra step |
-| **Bold + Caps Hybrid** | Two cues (weight + cap height), so it still reads when one is weak |
+![Browser converter, dark mode](docs/converter-dark.jpg)
 
 ## Install
 
-**Claude Code** (skill + output style):
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/gyani4km/bionic-reading/main/install.sh | bash
-```
-
-Then run `/output-style` and pick **Bionic Reading**. Or clone the repo and run `./install.sh`.
-
-> The Cursor, Windsurf and ChatGPT steps below are **untested**. Cursor may need `.mdc` frontmatter such as `alwaysApply: true`. Reports and fixes welcome.
-
-**Cursor** (project rule, untested):
-
-```bash
-mkdir -p .cursor/rules && curl -fsSL https://raw.githubusercontent.com/gyani4km/bionic-reading/main/skills/bionic-reading/SKILL.md -o .cursor/rules/bionic-reading.mdc
-```
-
-**Windsurf** (project rule, untested):
-
-```bash
-mkdir -p .windsurf/rules && curl -fsSL https://raw.githubusercontent.com/gyani4km/bionic-reading/main/skills/bionic-reading/SKILL.md -o .windsurf/rules/bionic-reading.md
-```
-
-**ChatGPT** (untested): paste the master prompt below into Custom Instructions.
-
-## Use it anywhere
-
-- **Browser, no install:** open [`index.html`](index.html) locally, or use the hosted page at https://gyani4km.github.io/bionic-reading/. Paste text, copy the Markdown. It runs fully offline in your browser.
-- **Any terminal with Python 3:**
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/gyani4km/bionic-reading/main/bionic.py -o bionic.py
-echo "Your text here" | python3 bionic.py
-```
-
-On Windows use `python` or `py` instead of `python3`.
-
-- **Any chat:** paste the master prompt below.
-
-**Audit any text** (catches wrong prefix lengths, whole-word bold and unformatted words):
-
-```bash
-python3 bionic.py --check reply.md
-```
-
-## Master prompt
+Paste this into your coding assistant:
 
 ```text
-Write all normal prose in Bold + Caps Hybrid Bionic Reading. Bold and UPPERCASE the prefix of every word; keep the tail as written.
-Prefix length by letters (ignore apostrophes): 1 letter = leave plain; 2-3 = first 1; 4-6 = first 2; 7-9 = first 3; 10+ = floor(length/2). It is NOT half the word: "the" = **T**he, "roles" = **RO**les, "trimmed" = **TRI**mmed.
-Never bold a whole word. Apply it to every paragraph, bullet and table cell, and keep applying it after tool calls. Hyphenated words: per segment. Contractions: **DO**n't. Leave all-caps acronyms (API, HTTP) untouched.
-Never touch code blocks, inline code, URLs, paths, commands, numbers, headings, or Markdown syntax.
-Do not announce or explain the format. "bionic off" = plain prose until "bionic on".
+Install the bionic-prose skill from https://github.com/gyani4km/bionic-prose, refer to the repo's AGENTS.md for instructions.
 ```
 
-## Toggles
+Or do it yourself in Claude Code:
 
-- `bionic on`: formatting on (default)
-- `bionic off`: plain prose
+```text
+/plugin install bionic-prose --marketplace gyani4km/bionic-prose
+```
+
+Or with the script (skill + output style + CLI):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/gyani4km/bionic-prose/main/install.sh | bash
+```
+
+Then run `/output-style` and pick **Bionic Prose**, or type `/bionic-prose`. It stays on until you say `bionic off`.
+
+## What changes
+
+<table>
+<tr>
+<td width="50%">
+
+**Before**
+
+> Bionic prose uses bold word prefixes to guide the eye, reducing visual clutter during rapid scanning of dense technical documents.
+
+</td>
+<td width="50%">
+
+**After** (full mode)
+
+> **BI**onic **PR**ose **US**es **BO**ld **WO**rd **PRE**fixes **T**o **GU**ide **T**he **E**ye, **RED**ucing **VI**sual **CLU**tter **DU**ring **RA**pid **SCA**nning **O**f **DE**nse **TEC**hnical **DOC**uments.
+
+</td>
+</tr>
+</table>
+
+Light mode (`bionic light`) leaves function words plain, so there is less bold to look at:
+
+> **BI**onic **PR**ose **US**es **BO**ld **WO**rd **PRE**fixes to **GU**ide the **E**ye, **RED**ucing **VI**sual **CLU**tter **DU**ring **RA**pid **SCA**nning of **DE**nse **TEC**hnical **DOC**uments.
 
 ## The rule
 
@@ -93,6 +71,78 @@ Do not announce or explain the format. "bionic off" = plain prose until "bionic 
 | 2-3 | 1 |
 | 4-6 | 2 |
 | 7-9 | 3 |
-| 10+ | floor(half) |
+| 10+ | floor(letters / 2) |
 
-See [`examples/demo.md`](examples/demo.md) for a full technical sample and the prompt used.
+The prefix is NOT half the word. Never a whole word. Code, URLs, paths, file names, flags, numbers, headings, table header rows, HTML and all-caps acronyms are never touched. Full spec: [`skills/bionic-prose/SKILL.md`](skills/bionic-prose/SKILL.md).
+
+## Why this one holds up
+
+Models are bad at counting letters, so most "bionic" prompts drift: half-word prefixes, whole words in bold, plain bullets after the first paragraph. This project treats that as an engineering problem:
+
+1. **One tested spec.** [`spec/cases.json`](spec/cases.json) holds golden cases that both the Python engine and the web page must pass.
+2. **Identical engines.** Python and JS output is byte-identical on real documents, and converting twice changes nothing.
+3. **An auditor.** `python bionic.py --check reply.md` lists every wrong prefix length, unformatted word and whole-word bold.
+4. **A cheat sheet.** The output style carries about 120 common words already counted, generated by the script.
+5. **Persistence rules.** The skill states the format applies to every reply, including after tool calls and long tasks.
+6. **An opt-in Stop hook** (experimental): audits each reply and asks the model to fix mistakes.
+7. **Evals.** [`evals/`](evals/README.md) measures real compliance with and without each layer.
+
+Run everything: `python tests/run_all.py`.
+
+## What is verified
+
+| Surface | Status |
+| :--- | :--- |
+| `install.sh` (local, repeat run, `curl \| bash`, path with spaces) | Tested |
+| CLI `bionic.py` (Windows and bash, emoji, CRLF) | Tested |
+| Web page, offline | Tested in a browser |
+| Claude Code plugin manifest | Passes `claude plugin validate`; marketplace install not yet tested end to end |
+| Stop hook | Unit tested (7 cases); live behavior is experimental |
+| Cursor, Windsurf, ChatGPT | Untested. Use the master prompt below |
+
+## Use it anywhere
+
+- **Browser, no install:** open [`index.html`](index.html), or https://gyani4km.github.io/bionic-prose/. Paste or drop a file, copy the Markdown. Nothing is uploaded.
+- **Terminal (Python 3):**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/gyani4km/bionic-prose/main/bionic.py -o bionic.py
+echo "Your text here" | python3 bionic.py
+```
+
+On Windows use `python` or `py`. Add `--light` for light mode and `--check` to audit text.
+
+- **Any chat:** paste the master prompt.
+
+## Master prompt
+
+```text
+Write all chat prose in Bold + Caps Hybrid. For every word, bold and UPPERCASE the first N letters; keep the tail as written.
+N by letters (ignore apostrophes and hyphens): 1 = none (leave plain); 2-3 = 1; 4-6 = 2; 7-9 = 3; 10+ = floor(letters/2).
+It is NOT half the word: "the" = **T**he, "roles" = **RO**les, "trimmed" = **TRI**mmed. Never bold a whole word.
+Hyphenated words per segment. Contractions: **DO**n't. Leave all-caps acronyms (API) untouched.
+Never touch code, inline code, URLs, paths, file names, flags, numbers, headings or table header rows.
+Apply it to every paragraph, bullet and table cell, and keep applying it after long tasks. Do not announce the format.
+"bionic off" = plain prose until "bionic on".
+```
+
+## Toggles
+
+- `bionic on` / `bionic off`: formatting on (default) or plain prose
+- `bionic full` / `bionic light`: every word, or function words left plain
+
+## Opt-in Stop hook (experimental)
+
+The hook audits each reply and, if it breaks the rule, asks the model to resend it corrected, once. A Stop hook runs after the reply is shown, so you may see the wrong reply first and the corrected one after. `./install.sh --hook` copies the files and prints the `settings.json` snippet. It never edits your settings. Turn it off by removing the entry or setting `BIONIC_HOOK=off`.
+
+## Honest note
+
+Studies so far have not shown that bold prefixes reliably make people read faster, and some people find them distracting. Treat this as a scanning aid you can switch on and off, and try light mode if full is noisy.
+
+## Not affiliated
+
+"Bionic Reading" is a registered trademark of its owner. This project is independent, is not affiliated with or endorsed by Bionic Reading AG, and implements a generic bold-prefix formatting technique as plain Markdown.
+
+## Contributing and license
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). [MIT](LICENSE).
