@@ -52,5 +52,8 @@ expect("missing transcript never traps the session", rc == 0 and out == "", out)
 rc, out = run({"last_assistant_message": BAD, "stop_hook_active": False})
 expect("works from last_assistant_message too", rc == 0 and json.loads(out).get("decision") == "block", out)
 
+rc, out = run({"transcript_path": "Z:/does/not/exist.jsonl", "last_assistant_message": BAD, "stop_hook_active": False})
+expect("missing transcript still audits last_assistant_message", rc == 0 and json.loads(out).get("decision") == "block", out)
+
 print(f"{sum(results)}/{len(results)} passed")
 sys.exit(0 if all(results) else 1)

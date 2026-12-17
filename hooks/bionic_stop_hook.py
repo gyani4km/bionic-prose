@@ -88,7 +88,10 @@ def main():
         return
     reply, off = "", False
     if data.get("transcript_path"):
-        reply, off = read_turn(data["transcript_path"])
+        try:
+            reply, off = read_turn(data["transcript_path"])
+        except OSError as exc:  # e.g. no transcript with --no-session-persistence
+            log(f"transcript unreadable ({exc.__class__.__name__}); using last_assistant_message")
     if not reply and data.get("last_assistant_message"):
         reply = data["last_assistant_message"]
     if off or not reply.strip():
