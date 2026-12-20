@@ -10,7 +10,11 @@ Make the Bold + Caps Hybrid kit the most correct, best-proven and best-packaged 
 
 - Repo renamed to `gyani4km/bionic-prose` (old URL redirects). v2 is merged to `main` and pushed (commit `e0f6dbb`). Pages live at https://gyani4km.github.io/bionic-prose/ (old `/bionic-reading/` Pages URL now 404s).
 - Verified after push: raw `install.sh` and `bionic.py` return 200; `curl | bash` into a temp `CLAUDE_HOME` installs files identical to the repo; Pages title is the new one.
-- Not done: `~/.claude` still has the OLD v1 files installed; no release tag; plugin install from the marketplace is untested.
+- v2 installed into the real `~/.claude` (2026-12-16, user approved); old v1 files removed. `settings.json` untouched.
+- Stop hook crash with a missing transcript fixed in `fc0b14e` (2026-12-17).
+- 2026-12-20: marketplace install tested end to end in a temp config dir (`/plugin marketplace add gyani4km/bionic-prose`, then `/plugin install bionic-prose@bionic-prose`): installs, 1 skill, about 68 always-on tokens, no hook bundled. The old README line `/plugin install bionic-prose --marketplace ...` was wrong syntax and is fixed.
+- 2026-12-20: live hook test (`claude -p`, temp project, hook via `--settings`, no style): first reply plain, hook blocked it (72 problems), Claude rewrote it, the rewrite had 4 problems (two 9-letter words with 4 bold letters, two bold "A"), then the retry cap stopped. So the hook works and corrects most of a reply in one retry, not all. The user sees the wrong reply first, then the corrected one. Claude Code labels the block as "Stop hook error" in its notice; the hook itself did not crash.
+- Not done: no release tag; nothing posted; `docs/launch.md` placeholders still empty.
 - `python tests/run_all.py` prints ALL PASSED.
 
 ## What v2 contains
@@ -36,8 +40,8 @@ Windows crash on emoji; HTML tags/entities formatted; web page differed from CLI
 
 1. (Done 2026-12-16) Gate 4: rename, push, Pages check.
 2. **Real eval run** needs the user to run `claude auth login` first (the CLI session expired: "OAuth session expired"). Start small: `python evals/run.py --limit 3 --setups none,style --yes`, show the number, then more. Fill the `[ ]` placeholders in `docs/launch.md` and consider a results table in the README.
-3. **Live hook behavior is unproven.** A Stop hook probably fires after the reply is shown, so the user sees the wrong reply, then the corrected one. Prove it with a real `claude -p` run (`--output-format stream-json --verbose`) in a temp project whose `.claude/settings.json` registers the hook; do not touch the user's real settings.
-4. Test the plugin install end to end (`/plugin install bionic-prose --marketplace gyani4km/bionic-prose`) after the repo is renamed; then drop the "not yet tested" note in the README.
+3. (Partly done 2026-12-20: hook works live, see State; one retry leaves a few errors.) Original note: **Live hook behavior is unproven.** A Stop hook probably fires after the reply is shown, so the user sees the wrong reply, then the corrected one. Prove it with a real `claude -p` run (`--output-format stream-json --verbose`) in a temp project whose `.claude/settings.json` registers the hook; do not touch the user's real settings.
+4. (Done 2026-12-20) Plugin install tested end to end; README fixed.
 5. Cursor, Windsurf, ChatGPT: untested, labeled as such. Test or leave labeled.
 6. Reinstall v2 into `~/.claude` (`./install.sh`) after Gate 4, with the user's OK, and remove the old v1 files (`skills/bionic-reading`, `output-styles/bionic-reading.md`).
 7. Optional: bookmarklet, translations, social preview image, release tag.

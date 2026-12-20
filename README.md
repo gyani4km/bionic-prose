@@ -27,7 +27,8 @@ Install the bionic-prose skill from https://github.com/gyani4km/bionic-prose, re
 Or do it yourself in Claude Code:
 
 ```text
-/plugin install bionic-prose --marketplace gyani4km/bionic-prose
+/plugin marketplace add gyani4km/bionic-prose
+/plugin install bionic-prose@bionic-prose
 ```
 
 Or with the script (skill + output style + CLI):
@@ -96,7 +97,7 @@ Run everything: `python tests/run_all.py`.
 | `install.sh` (local, repeat run, `curl \| bash`, path with spaces) | Tested |
 | CLI `bionic.py` (Windows and bash, emoji, CRLF) | Tested |
 | Web page, offline | Tested in a browser |
-| Claude Code plugin manifest | Passes `claude plugin validate`; marketplace install not yet tested end to end |
+| Claude Code plugin manifest | Passes `claude plugin validate`; `marketplace add` + `install` tested end to end on Windows (2026-12-20) |
 | Stop hook | Unit tested (7 cases); live behavior is experimental |
 | Cursor, Windsurf, ChatGPT | Untested. Use the master prompt below |
 
